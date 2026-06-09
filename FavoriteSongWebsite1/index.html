@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>My Favorite Song</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #box {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            position: relative;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>My Favorite Song</h1>
+
+    <iframe width="560" height="315"
+            src="https://www.youtube.com/embed/4NRXx6U8ABQ"
+            allowfullscreen>
+    </iframe>
+
+    <br><br>
+
+    <button onclick="moveBox()">Start Animation</button>
+
+    <div id="box"></div>
+
+    <script>
+        function moveBox() {
+            let box = document.getElementById("box");
+            let pos = 0;
+
+            let id = setInterval(frame, 5);
+
+            function frame() {
+                if (pos >= 300) {
+                    clearInterval(id);
+                } else {
+                    pos++;
+                    box.style.left = pos + "px";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
